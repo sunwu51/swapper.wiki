@@ -33,4 +33,8 @@ $ java -jar swapper.jar
  
 ![mintty_313DpwrdZo](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/734227de-f4a9-4da8-af42-f40ee9435ff1)
 
+Visit url `http://localhost:8000`, the web ui is showed as following.
 
+![chrome_GHTgLJXXNp](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/9b8b8d2a-c7d2-4876-a995-e89cd6043578)
+
+Go to the [usage]() wiki page, will show you how to use the jbs tool.
