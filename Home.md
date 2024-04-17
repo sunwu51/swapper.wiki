@@ -1,0 +1,36 @@
+Welcome to the JVMByteSwapTool wiki!
+
+# 1 Introduce
+`JVMByteSwapTool (jbs)` is a jvm tool that can swap the class bytecode. This tool has a very user-friendly web UI. It is easy to use with a low barrier to entry, yet it possesses powerful features.
+
+By transforming class bytecode, you can perform operations such as monitoring method input and output parameters, printing the time consumed, or even directly executing a segment of java code.
+
+# 2 Install
+Prepare java environment, of course, it's needed. This tool is built by Java 1.8, so you need a `Java version which is later than 1.8`.
+
+Download zip file with lastest verion from [release page](https://github.com/sunwu51/JVMByteSwapTool/releases), unzip the file, get a `swapper.jar`.
+# 3 Bootstrap
+First, start up a java process that you want to attach and swap bytecode. If you just want to have a try, you can run the `demo.jar` in the demo directory of this github repo. It's a simple spring boot project, [here](https://github.com/sunwu51/jbs-demo/tree/master) is the source code.
+```bash
+$ java -jar demo/demo.jar
+# sprint start...
+
+$ curl 'http://localhost:8080/add?a=1&b=2'
+3
+
+$ curl 'http://localhost:8080/base64?str=123'
+Base64(123) = MTIz
+
+$ curl 'http://localhost:8080/user/1'
+{"id":1,"name":"A"}
+```
+
+Secondly, run the swapper.jar to attach this process.
+```bash
+$ java -jar swapper.jar
+# choose the process
+```
+ 
+![mintty_313DpwrdZo](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/734227de-f4a9-4da8-af42-f40ee9435ff1)
+
+
