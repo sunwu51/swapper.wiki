@@ -6,7 +6,7 @@ Welcome to the JVMByteSwapTool wiki!
 By transforming class bytecode, you can perform operations such as monitoring method input and output parameters, printing the time consumed, or even directly executing a segment of java code.
 
 # 2 Install
-Prepare java environment, of course, it's needed. This tool is built by Java 1.8, so you need a `Java version which is later than 1.8`.
+Prepare java environment, of course, it's needed. This tool is built by Java 1.8, so you need a `Java >= 1.8`.
 
 Download zip file with lastest verion from [release page](https://github.com/sunwu51/JVMByteSwapTool/releases), unzip the file, get a `swapper.jar`.
 # 3 Bootstrap
