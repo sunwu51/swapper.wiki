@@ -62,17 +62,65 @@ void outMethod() {
     ...some code
 }
 ```
-Outer watch the 
+Outer watch the `*#encode` in the `base64` as following, you noticed that, it is allowed that use a pattern `*` as the className of inner method. Well, the outer method is not. 
 
 ![chrome_bKbPEzsSpW](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/f2f3dcfc-788b-476b-8d13-fc2d378b947e)
 
+Run the `curl` command again, you will get the log in log window, `line26` is the line number of the `*#encode` in [`base64`](https://github.com/sunwu51/jbs-demo/blob/master/src/main/java/com/example/demo/DemoApplication.java#L26), `req`, `res` belong to `*#encode` method.
+```bash
+$ curl http://localhost:8080/base64?str=123
+```
+![ConEmu64_4WaY7FO9wF](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/0a35c8af-85a7-4ed7-9408-6a73327adb71)
 
+Finally, remember to reset the effected classes.
 # 4 Trace
+`Trace` is similar to `OuterWatch`, `OuterWatch` effects the specific inner method, but `Trace` effects all inner methods. Well, `Trace` only record the time consuming, without the req and res. It can be used to analyze function time-consuming to know where the most time is spent.
 
+Of course, I think you have noticed that the log showed from newest to oldest.
+
+![chrome_KfmycqrNB6](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/7071e054-69bb-4afc-8356-88956474c2d5)
+
+Rememer to reset the transformer.
 # 5 ChangeBody
+`ChangeBody` will change the body of specific method. Through the previous study, you should easily learn its usage, as follows:
+
+![ConEmu64_VM8flXN1bv](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/475d1b68-c755-4ab9-81f9-2b39844ca22e)
+
 
 # 6 ChangeResult(OuterChangeBody)
+The relationship between `ChangeResult` and `ChangeBody` is like `OuterWatch` and `Watch`. 
+
+You can change the return value of inner method using `$_ = newReturnValue;`. In addition, you can also use the `javassist` built varibles, like `$1`, `$args`, `$proceed` and so on.
+
+![chrome_KSe2q3CxA0](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/1e78c3d1-f329-4ef3-a8d5-2e51d079bf9c)
 
 # 7 Exec
+`Exec` triggers the execution of a piece of code immediately~
+
+What you need to know:
+- 1 In the class `w.Global`, I have prepare many useful methods for you [code](https://github.com/sunwu51/JVMByteSwapTool/blob/master/src/main/java/w/Global.java#L32)
+  - `info(Object)` and `error(Object, Throwable)` print content to log window.
+  - `ognl("ognl expression")` execute ognl expression.
+  - `reset()` same with reset in web ui.
+  - `readFile(String)` read file and return string lines.
+  - `getInstances(Class)` get the top 100 instances of the specific class.
+- 2 For spring boot, you can use the built-in varible `ctx`, which is the `SpringApplicationContext`. Use `ctx.getBean("beanName")` to get the bean Object.
+- 3 In the editor area, including `Exec` and `ChangeBody`, `int` and `Integer` cannot auto box/unbox, because the `javassist` compiler is too simple to finish the job. Also, any new feature in jdk 4+ will not supported, including `lambda`, `generic` and so on. Become a primitive man, that is the price of powerful features.
+
+![chrome_JccjF2p1XS](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/bd68bc8b-ad7b-4e5e-b0e8-09b253f3a301)
+
 
 # 8 ReplaceClass
+Use a `.class` file to replace the class running in the jvm. Change the source code, compile to get the `class` file.
+
+![idea64_jU7T9SO3BK](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/def9f383-7f7b-4cff-bef3-d1a325513a56)
+
+Then upload this file, class will be changed.
+
+![ConEmu64_2i44lGTkSm](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/8bee523f-05b4-47a8-bf5d-a1276ca421ad)
+
+
+
+
+
+
