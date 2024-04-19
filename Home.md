@@ -1,9 +1,8 @@
 Welcome to the JVMByteSwapTool wiki!
 
 # 1 Introduce
-`JVMByteSwapTool (jbs)` is a jvm tool that can swap the class bytecode. This tool has a very user-friendly web UI. It is easy to use with a low barrier to entry, yet it possesses powerful features.
+`JVMByteSwapTool (jbs)` is a jvm diagnose tool that can swap the class bytecode without restart Java process. It's similar to [Alibaba Arthas](https://github.com/alibaba/arthas), but more lightweight, less code, also less features. I just add several most useful features to this tool. This tool has a very user-friendly web UI. It is easy to use, yet it possesses powerful features.
 
-By transforming class bytecode, you can perform operations such as monitoring method input and output parameters, printing the time consumed, or even directly executing a segment of java code.
 
 # 2 Install
 Prepare java environment, of course, it's needed. This tool is built by Java 1.8, so you need a `Java >= 1.8`.
