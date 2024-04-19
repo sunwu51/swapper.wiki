@@ -36,4 +36,4 @@ Visit url `http://localhost:8000`, the web ui is showed as following.
 
 ![chrome_GHTgLJXXNp](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/9b8b8d2a-c7d2-4876-a995-e89cd6043578)
 
-Go to the [usage]() wiki page, will show you how to use the jbs tool.
+Go to the [usage](https://github.com/sunwu51/JVMByteSwapTool/wiki/2-Usage) wiki page, will show you how to use the jbs tool.
