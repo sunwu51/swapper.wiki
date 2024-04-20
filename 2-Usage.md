@@ -16,17 +16,18 @@ public ResponseEntity<String> base64(String str) {
           + new BASE64Encoder().encode(str.getBytes()));
 }
 ```
-Enter the `className#MethodName` which is `com.example.demo.DemoApplication#base64` to the input of the Watch section in the Web UI. Then click the watch button, will get some logs in the right log window, which shows the transformer is added success.
-
-![chrome_TlIc3s8ATz](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/f91a7d30-2d3c-4500-aec7-8139626e0f6c)
+Enter the `className#MethodName` which is `com.example.demo.DemoApplication#base64` to the input of the Watch section in the Web UI. Then click the watch button, will get some logs in the right log window, which shows the transformer is added success. (Make minCost be 0, it's a filter to print the log)
 
 Run the cmd `curl 'http://localhost:8080/base64?str=123'` again , and have a look at the log window. The time consuming as well as input and output params have been printed, that is the `Watch`.
 
-![ConEmu64_Q7uKeRXh6K](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/5366ebfc-3b72-4a2d-bdc7-79fe4384f8b5)
+![chrome_BRKV3frzwP](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/d18ae05b-1f27-499f-b919-094e36903d34)
+
 
 By default, the watch will effect 100 times. If you want to remove the watch monitor, click the `effected class` button, all of the effected classes will be list in a dialog. You can input the uuid of the transformer to delete it. Well, if you want to delete all the effects, click the `reset` button.
+
 ![chrome_NuMB87uYXM](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/539d4a95-46f8-4d0c-859c-71d262652f5a)
 
+Of course, I think you have noticed that the log showed from newest to oldest.
 
 # 3 OuterWatch
 Similar with `Watch`, `OuterWatch` enhances the outer method to record same things. 
@@ -74,11 +75,9 @@ $ curl http://localhost:8080/base64?str=123
 
 Finally, remember to reset the effected classes.
 # 4 Trace
-`Trace` is similar to `OuterWatch`, `OuterWatch` effects the specific inner method, but `Trace` effects all inner methods. Well, `Trace` only record the time consuming, without the req and res. It can be used to analyze function time-consuming to know where the most time is spent.
+`Trace` is similar to `OuterWatch`, `OuterWatch` effects the specific inner method, but `Trace` effects all inner methods. Well, `Trace` only record the time consuming, without the req and res. It can be used to analyze function time-consuming to know where the most time is spent. The method from `java.lang.xx` (exclude java.lang.Thread) will be ignore. In addtion, the method in lambda cannot be traced, because in actually, these methods belong to a anonymous class, instead of the current class.
 
-Of course, I think you have noticed that the log showed from newest to oldest.
-
-![chrome_KfmycqrNB6](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/7071e054-69bb-4afc-8356-88956474c2d5)
+![chrome_Weno0aXQid](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/991cfea6-b737-442f-b5f7-a1ea25088aa8)
 
 Rememer to reset the transformer.
 # 5 ChangeBody
