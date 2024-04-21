@@ -37,3 +37,10 @@ Visit url `http://localhost:8000`, the web ui is showed as following.
 ![chrome_GHTgLJXXNp](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/9b8b8d2a-c7d2-4876-a995-e89cd6043578)
 
 Go to the [usage](https://github.com/sunwu51/JVMByteSwapTool/wiki/2-Usage) wiki page, will show you how to use the jbs tool.
+
+# 4 tui
+In some cases, local network cannot connect to the server. So that, the web ui is unaccessable. You can also use the tui named `jbs-client`, also can get it from [release page](https://github.com/sunwu51/JVMByteSwapTool/releases).
+
+Similar with web ui, using `tab` to change selection, `enter` to select.
+
+![chrome_HlLPWXMbc7](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/e3d69170-ee3c-4998-8c95-ff0747ef47f2)
