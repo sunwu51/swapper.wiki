@@ -7,7 +7,7 @@ Welcome to the JVMByteSwapTool wiki!
 # 2 Install
 Prepare java environment, of course, it's needed. This tool is built by Java 1.8, so you need a `Java >= 1.8`.
 
-Download zip file with lastest verion from [release page](https://github.com/sunwu51/JVMByteSwapTool/releases), unzip the file, get a `swapper.jar`.
+Download `swapper.jar` file with lastest verion from [release page](https://github.com/sunwu51/JVMByteSwapTool/releases), unzip the file, get a `swapper.jar`.
 # 3 Bootstrap
 First, start up a java process that you want to attach and swap bytecode. If you just want to have a try, you can run the `demo.jar` in the demo directory of this github repo. It's a simple spring boot project, [here](https://github.com/sunwu51/jbs-demo/tree/master) is the source code.
 ```bash
