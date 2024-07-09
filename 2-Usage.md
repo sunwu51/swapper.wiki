@@ -1,5 +1,7 @@
 # 1 First of ALL
-Assuming you have completed [this step](https://github.com/sunwu51/JVMByteSwapTool/wiki#3-bootstrap)
+Assuming you have completed [this step](https://github.com/sunwu51/JVMByteSwapTool/wiki/1-Home#3-bootstrap). 
+
+****If you get a different WEB UI, don't worry. Just a UI update, content is same.****
 # 2 Watch
 `Watch` is a function, that enhances specific method, and record the input and output params and time consuming.
 
@@ -89,7 +91,7 @@ Rememer to reset the transformer.
 # 6 ChangeResult(OuterChangeBody)
 The relationship between `ChangeResult` and `ChangeBody` is like `OuterWatch` and `Watch`. 
 
-You can change the return value of inner method using `$_ = newReturnValue;`. In addition, you can also use the `javassist` built varibles, like `$1`, `$args`, `$proceed` and so on.
+You can change the return value of inner method using `$_ = newReturnValue;`. In addition, if you choose the `javassist` engine, you can also use the `javassist` built-in varibles, like `$1`, `$args`, `$proceed` and so on. Use `$_ = 1 + $proceed($$);` to execute the original method to get the result then plus 1. In the other hand if you choose the `ASM` engine, you can also use `$_` `$1` `$proceed`, exclude `$$`, use `$_ = 1 + $proceed();` instead.
 
 ![chrome_KSe2q3CxA0](https://github.com/sunwu51/JVMByteSwapTool/assets/15844103/1e78c3d1-f329-4ef3-a8d5-2e51d079bf9c)
 
